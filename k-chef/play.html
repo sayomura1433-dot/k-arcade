@@ -542,6 +542,8 @@ img{max-width:100%;display:block}
 }
 
 </style>
+<!-- analytics: GoatCounter (free, cookie-less) -->
+<script data-goatcounter="https://karcadelab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -3541,7 +3543,7 @@ window.__KC = {
 <!-- k-arcade demo bar -->
 <div id="ka-demo">
   <a class="ka-tag" href="https://sayomura1433-dot.github.io/k-arcade/" title="Free K-Game demo hub">FREE&nbsp;DEMO</a>
-  <a class="ka-buy" href="https://autobriefinglab.gumroad.com/l/kchef-fusion-seoul-to-global?wanted=true" target="_blank" rel="noopener">Full game · $9 <b>→</b></a>
+  <a class="ka-buy" href="https://autobriefinglab.gumroad.com/l/kchef-fusion-seoul-to-global?wanted=true&utm_source=k_arcade&utm_medium=web&utm_campaign=demo_bar_k_chef&utm_content=k_chef" target="_blank" rel="noopener">Full game · $9 <b>→</b></a>
 </div>
 <style>
 #ka-demo{position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:6px;align-items:center;
@@ -3554,5 +3556,18 @@ box-shadow:0 4px 18px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop
 @media (max-width:520px){#ka-demo{left:8px;bottom:8px;font-size:11px}#ka-demo a{padding:7px 10px}}
 </style>
 
+<!-- analytics: buy-click events -->
+<script>
+window.addEventListener('load', function () {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  document.querySelectorAll('a[href*="gumroad.com"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var tag = 'unknown';
+      try { tag = new URL(a.href, location.href).searchParams.get('utm_campaign') || tag; } catch (e) {}
+      window.goatcounter.count({ path: 'buy-' + tag, title: 'Gumroad click', event: true });
+    });
+  });
+});
+</script>
 </body>
 </html>
