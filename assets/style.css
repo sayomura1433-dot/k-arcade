@@ -94,3 +94,16 @@ table.compare td:last-child{color:var(--gold)}
 .cta h3{margin:0 0 4px;font-size:19px}
 .cta p{margin:0;color:var(--dim);font-size:14px}
 .more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.bundle{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:stretch;
+  border:1px solid rgba(255,230,109,.28);border-radius:18px;overflow:hidden;margin-top:14px;
+  background:linear-gradient(180deg,rgba(255,230,109,.08),rgba(255,45,120,.05))}
+.bundle img{width:100%;height:100%;object-fit:contain;background:#0b0b12;display:block}
+.bundle .b-body{padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.bundle .b-kicker{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.bundle h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.bundle h2 em{font-style:normal;color:var(--gold)}
+.bundle h2 s{color:#7c7c93;font-weight:500;font-size:.7em;margin-left:6px}
+.bundle p{color:var(--dim);font-size:14.5px;margin:0}
+.bundle .b-note{font-size:13px;color:#8b8ba3;margin-top:4px}
+@media (max-width:720px){.bundle{grid-template-columns:1fr}.bundle img{order:-1;max-height:220px}}
