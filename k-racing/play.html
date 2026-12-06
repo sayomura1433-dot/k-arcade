@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <meta name="description" content="Seoul Drift: K-Racing — a Korean arcade racer in one offline HTML file. Five cities: Seoul, Daejeon, Daegu, Busan, Jeju. Road-rage villains, fastback EVs, drift and nitro.">
-<title>Seoul Drift: K-Racing — 한국 아케이드 레이싱</title>
+<title>Seoul Drift: K-Racing — Korean Arcade Racing</title>
 <style>
 :root{
   --bg:#05060f;
@@ -127,7 +127,7 @@ canvas{display:block}
 .stage-card p{font-size:11.5px;color:#a9bcd6;margin-top:5px;line-height:1.6}
 .stage-card .rec{margin-top:8px;font-size:10.5px;letter-spacing:.08em;color:#7dff9b;font-family:var(--mono)}
 .stage-card.locked{filter:grayscale(.85) brightness(.62);cursor:not-allowed}
-.stage-card.locked:after{content:"잠김";position:absolute;top:10px;right:12px;z-index:2;
+.stage-card.locked:after{content:"LOCKED";position:absolute;top:10px;right:12px;z-index:2;
   font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#dbe7ff;background:rgba(3,6,14,.62);
   border:1px solid rgba(150,185,230,.28);padding:3px 8px;border-radius:7px}
 .stage-card .stars{letter-spacing:2px;color:var(--yellow);font-size:12px}
@@ -309,6 +309,8 @@ canvas{display:block}
   #scr-title{gap:10px}
 }
 </style>
+<!-- analytics: GoatCounter (free, cookie-less) -->
+<script data-goatcounter="https://karcadelab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="app">
@@ -319,18 +321,18 @@ canvas{display:block}
   <!-- ============ HUD ============ -->
   <div id="hud">
     <div class="hud-top">
-      <div class="hud-box time" id="hudTime"><span class="k">TIME 남은시간</span><b id="hTime">50.0</b></div>
+      <div class="hud-box time" id="hudTime"><span class="k">TIME LEFT</span><b id="hTime">50.0</b></div>
       <div class="hudprog">
-        <div class="top"><span id="hStageName">서울 야간</span><b id="hProgTxt">0%</b></div>
+        <div class="top"><span id="hStageName">SEOUL NIGHT</span><b id="hProgTxt">0%</b></div>
         <div class="bar"><i id="hBar"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
       </div>
-      <div class="hud-box rank"><span class="k">RANK 순위</span><b id="hRank">8<em>/8</em></b></div>
-      <div class="hud-box villain" id="hudVillain"><span class="k">빌런 따돌림</span><b id="hVillain">0/1</b></div>
+      <div class="hud-box rank"><span class="k">RANK</span><b id="hRank">8<em>/8</em></b></div>
+      <div class="hud-box villain" id="hudVillain"><span class="k">SHAKEN OFF</span><b id="hVillain">0/1</b></div>
     </div>
-    <div id="villainWarn"><span class="ic">⚠</span><div class="tx"><b class="l1">빌런 접근</b><span class="l2">진로 방해 · 니트로로 따돌리기</span></div></div>
+    <div id="villainWarn"><span class="ic">⚠</span><div class="tx"><b class="l1">VILLAIN CLOSING</b><span class="l2">Blocking you · shake with nitro</span></div></div>
     <div class="hudbtns">
-      <button class="iconbtn" id="btnPause" title="일시정지 (Esc)">II</button>
-      <button class="iconbtn" id="btnSound" title="소리 (M)">🔊</button>
+      <button class="iconbtn" id="btnPause" title="Pause (Esc)">II</button>
+      <button class="iconbtn" id="btnSound" title="Sound (M)">🔊</button>
     </div>
     <div class="hud-bot">
       <div class="speedo"><canvas id="speedo" width="360" height="360"></canvas></div>
@@ -347,95 +349,96 @@ canvas{display:block}
   <!-- ============ touch ============ -->
   <div id="touch">
     <div class="pad l">
-      <button class="tbtn" data-k="left">◀<small>좌</small></button>
-      <button class="tbtn" data-k="right">▶<small>우</small></button>
+      <button class="tbtn" data-k="left">◀<small>LEFT</small></button>
+      <button class="tbtn" data-k="right">▶<small>RIGHT</small></button>
     </div>
     <div class="pad r">
-      <button class="tbtn nt" data-k="nitro">N<small>니트로</small></button>
-      <button class="tbtn dr" data-k="drift">D<small>드리프트</small></button>
-      <button class="tbtn" data-k="brake">▼<small>브레이크</small></button>
-      <button class="tbtn accel" data-k="accel">▲<small>가속</small></button>
+      <button class="tbtn nt" data-k="nitro">N<small>NITRO</small></button>
+      <button class="tbtn dr" data-k="drift">D<small>DRIFT</small></button>
+      <button class="tbtn" data-k="brake">▼<small>BRAKE</small></button>
+      <button class="tbtn accel" data-k="accel">▲<small>GAS</small></button>
     </div>
   </div>
 
   <!-- ============ screens ============ -->
   <div id="screens">
     <section id="scr-title" class="screen">
-      <div class="title-badge">K-ARCADE RACING · 단일 HTML · 오프라인</div>
+      <div class="title-badge">K-ARCADE RACING · SINGLE HTML FILE · OFFLINE</div>
       <div class="logo">
         <span class="l1">SEOUL DRIFT</span>
         <span class="l2">K-RACING</span>
-        <span class="l3">서울 · 대전 · 대구 · 부산 · 제주 — 다섯 도시를 잇는 심야 레이싱</span>
+        <span class="l3">SEOUL · DAEJEON · DAEGU · BUSAN · JEJU — MIDNIGHT RACING</span>
       </div>
-      <p class="tagline">한강대교의 야경, 갑천의 엑스포 다리, 대구 고가도로, 광안대교 빗길, 제주 해안도로.<br>
-        <b>니트로</b>와 <b>드리프트</b>로 코스를 돌파하고, 뒤엉켜 오는 <b>보복운전 빌런 차</b>를 따돌리세요.</p>
+      <p class="tagline">The Hangang Bridge at midnight, Daejeon's Expo Bridge, Daegu's elevated road,
+        Gwangan Bridge in the rain, Jeju's coastal highway.<br>
+        <b>Nitro</b> and <b>drift</b> cut you through the course — and shake off the <b>road-rage villain cars</b> that swarm your bumper.</p>
       <div class="title-stages">
-        <span><b>01</b> 서울</span><span><b>02</b> 대전</span><span><b>03</b> 대구</span><span><b>04</b> 부산</span><span><b>05</b> 제주</span>
+        <span><b>01</b> SEOUL</span><span><b>02</b> DAEJEON</span><span><b>03</b> DAEGU</span><span><b>04</b> BUSAN</span><span><b>05</b> JEJU</span>
       </div>
       <div class="btnrow">
-        <button class="btn primary" id="btnStart">시작하기 <kbd>Enter</kbd></button>
-        <button class="btn" id="btnHelp">조작법</button>
-        <button class="btn ghost" id="btnSoundTitle">🔊 소리</button>
+        <button class="btn primary" id="btnStart">START <kbd>Enter</kbd></button>
+        <button class="btn" id="btnHelp">HOW TO PLAY</button>
+        <button class="btn ghost" id="btnSoundTitle">🔊 SOUND</button>
       </div>
-      <div class="foot">SEOUL DRIFT: K-RACING · v2.0 · @AutoBriefingLab · 키보드 / 터치 지원</div>
+      <div class="foot">SEOUL DRIFT: K-RACING · v2.0 · @AutoBriefingLab · KEYBOARD / TOUCH</div>
     </section>
 
     <section id="scr-garage" class="screen hidden">
-      <div class="hdr"><span class="hk">GARAGE</span><h2>차량 선택</h2><p>국산 패스트백 EV 3종 — 픽셀 LED 테일램프 · 파노라마 글래스 루프</p></div>
+      <div class="hdr"><span class="hk">GARAGE</span><h2>SELECT YOUR CAR</h2><p>Three Korean electric fastbacks — pixel LED tail lamps · panoramic glass roof</p></div>
       <div class="cars" id="cars"></div>
       <div class="btnrow">
-        <button class="btn" id="btnGarageBack">← 뒤로</button>
-        <button class="btn primary" id="btnGarageNext">스테이지 선택 →</button>
+        <button class="btn" id="btnGarageBack">← BACK</button>
+        <button class="btn primary" id="btnGarageNext">SELECT STAGE →</button>
       </div>
-      <div class="foot">선택한 차량은 자동 저장됩니다</div>
+      <div class="foot">Your car is saved automatically</div>
     </section>
 
     <section id="scr-stage" class="screen hidden">
-      <div class="hdr"><span class="hk">STAGE SELECT</span><h2>코스 선택</h2><p id="stageCarLine">차량 ·</p></div>
+      <div class="hdr"><span class="hk">STAGE SELECT</span><h2>SELECT COURSE</h2><p id="stageCarLine">CAR ·</p></div>
       <div class="stages" id="stages"></div>
       <div class="btnrow">
-        <button class="btn" id="btnStageBack">← 차고로</button>
-        <button class="btn ghost" id="btnFreeRun">자유 주행 (연습)</button>
+        <button class="btn" id="btnStageBack">← GARAGE</button>
+        <button class="btn ghost" id="btnFreeRun">FREE RUN (PRACTICE)</button>
       </div>
-      <div class="foot">앞 코스를 완주하면 다음 코스가 열립니다 · 스테이지마다 빌런 차가 한 대씩 늘어납니다</div>
+      <div class="foot">Finish a course to unlock the next · one more villain car every stage</div>
     </section>
 
     <section id="scr-help" class="screen overlay hidden">
       <div class="panel">
-        <h2>조작법</h2>
+        <h2>HOW TO PLAY</h2>
         <div class="sub">CONTROLS · KEYBOARD &amp; TOUCH</div>
         <div class="helpgrid">
-          <kbd>← →</kbd><span>조향 (A / D 도 같음). 속도가 높을수록 민감해집니다</span>
-          <kbd>↑</kbd><span>가속 (W). 놓으면 서서히 감속합니다</span>
-          <kbd>↓</kbd><span>브레이크 (S). 코너 진입 전에 쓰세요</span>
-          <kbd>Shift</kbd><span>니트로 분사 — 게이지를 소모해 최고속을 넘깁니다 (K)</span>
-          <kbd>Space</kbd><span>드리프트 — 코너에서 미끄러지며 니트로를 모읍니다 (J)</span>
-          <kbd>Esc</kbd><span>일시정지 / 재개 · <b>M</b> 소리 · <b>R</b> 재시작</span>
+          <kbd>← →</kbd><span>Steer (A / D works too). Sharper the faster you go</span>
+          <kbd>↑</kbd><span>Accelerate (W). Let go and you coast down</span>
+          <kbd>↓</kbd><span>Brake (S). Use it before the corner</span>
+          <kbd>Shift</kbd><span>Nitro — burns the gauge to push past top speed (K)</span>
+          <kbd>Space</kbd><span>Drift — slide a corner and charge nitro (J)</span>
+          <kbd>Esc</kbd><span>Pause / resume · <b>M</b> sound · <b>R</b> restart</span>
         </div>
         <div class="note">
-          <b>터치:</b> 화면 왼쪽 ◀ ▶ 로 조향, 오른쪽 ▲ 가속 · ▼ 브레이크 · N 니트로 · D 드리프트.<br>
-          <b>보복운전 빌런:</b> 추월당하거나 가까이 붙으면 빌런 차가 따라붙어 <b>칼치기 · 진로 막기 · 급브레이크</b>로 견제합니다. 화면 위 빨간 경고와 차 위 ⚠ 표시를 보세요. <b>니트로나 드리프트로 1초 이상</b> 떼어내면 <b>빌런 따돌림 +500점</b>입니다.<br>
-          <b>코너 공략:</b> 코너 표지가 보이면 브레이크로 속도를 줄이고, 진입과 동시에 드리프트를 눌러 차를 눕히세요. 드리프트 중에는 니트로가 차오르고 코너 탈출 시 가속 보너스가 붙습니다.<br>
-          <b>과속단속:</b> ‘과속단속’ 표지 뒤에 카메라가 있습니다. 제한속도(표지판 숫자) 아래로 줄이거나, 카메라가 없는 차선으로 비켜 지나가세요.<br>
-          <b>빗길:</b> 부산 구간의 비 오는 도로는 접지력이 떨어져 차가 더 크게 밀립니다.
+          <b>Touch:</b> ◀ ▶ on the left to steer; on the right ▲ gas · ▼ brake · N nitro · D drift.<br>
+          <b>Road-rage villains:</b> overtake one or get too close and it latches on — <b>cutting you off, blocking your line, brake-checking</b>. Watch the red warning at the top and the ⚠ over its roof. Hold it off with <b>nitro or drift for over a second</b> for <b>Shaken Off +500</b>.<br>
+          <b>Corners:</b> when the corner sign shows, brake to shed speed, then hit drift as you turn in to lay the car over. Drifting charges nitro, and you get a boost on exit.<br>
+          <b>Speed cameras:</b> every SPEED CAMERA sign has a camera behind it. Drop under the limit on the sign, or slip past in a lane the camera does not cover.<br>
+          <b>Wet road:</b> the rain-soaked Busan stretch loses grip and pushes the car wide.
         </div>
-        <div class="actions"><button class="btn primary" id="btnHelpClose">닫기</button></div>
+        <div class="actions"><button class="btn primary" id="btnHelpClose">CLOSE</button></div>
       </div>
     </section>
 
     <section id="scr-pause" class="screen overlay hidden">
       <div class="panel">
-        <h2>일시정지</h2>
+        <h2>PAUSE</h2>
         <div class="sub">PAUSED</div>
-        <div class="row"><span>코스</span><b id="pStage">서울 야간</b></div>
-        <div class="row"><span>남은 시간</span><b id="pTime">0.0</b></div>
-        <div class="row"><span>자동 가속</span><b><button class="btn ghost" id="btnAutoAccel">OFF</button></b></div>
-        <div class="row"><span>자동 니트로 (가득 차면 자동 분사)</span><b><button class="btn ghost" id="btnAutoNitro">OFF</button></b></div>
-        <div class="row"><span>소리</span><b><button class="btn ghost" id="btnSoundPause">ON</button></b></div>
+        <div class="row"><span>COURSE</span><b id="pStage">SEOUL NIGHT</b></div>
+        <div class="row"><span>TIME LEFT</span><b id="pTime">0.0</b></div>
+        <div class="row"><span>AUTO ACCEL</span><b><button class="btn ghost" id="btnAutoAccel">OFF</button></b></div>
+        <div class="row"><span>AUTO NITRO (fires when full)</span><b><button class="btn ghost" id="btnAutoNitro">OFF</button></b></div>
+        <div class="row"><span>SOUND</span><b><button class="btn ghost" id="btnSoundPause">ON</button></b></div>
         <div class="actions">
-          <button class="btn" id="btnQuit">그만두기</button>
-          <button class="btn" id="btnRestart">재시작</button>
-          <button class="btn primary" id="btnResume">계속하기</button>
+          <button class="btn" id="btnQuit">QUIT</button>
+          <button class="btn" id="btnRestart">RESTART</button>
+          <button class="btn primary" id="btnResume">RESUME</button>
         </div>
       </div>
     </section>
@@ -444,20 +447,20 @@ canvas{display:block}
       <div class="panel">
         <div class="result-hero">
           <div class="grade" id="rGrade">A</div>
-          <div><div class="tag" id="rTag">FINISH</div><h2 id="rTitle">완주!</h2></div>
+          <div><div class="tag" id="rTag">FINISH</div><h2 id="rTitle">FINISH!</h2></div>
         </div>
-        <div class="row"><span>순위</span><b id="rRank">1위 / 8</b></div>
-        <div class="row"><span>기록</span><b id="rTime">0:00.00</b></div>
-        <div class="row"><span>드리프트 점수</span><b id="rDrift">0</b></div>
-        <div class="row"><span>추월</span><b id="rOver">0</b></div>
-        <div class="row"><span>빌런 따돌림</span><b id="rVillain">0 / 0대 · +0</b></div>
-        <div class="row"><span>과속 단속</span><b id="rCam">0회</b></div>
-        <div class="row"><span>총점</span><b id="rScore">0</b></div>
-        <div class="row"><span>최고 기록</span><b id="rBest">—</b></div>
+        <div class="row"><span>POSITION</span><b id="rRank">P1 / 8</b></div>
+        <div class="row"><span>TIME</span><b id="rTime">0:00.00</b></div>
+        <div class="row"><span>DRIFT SCORE</span><b id="rDrift">0</b></div>
+        <div class="row"><span>OVERTAKES</span><b id="rOver">0</b></div>
+        <div class="row"><span>SHAKEN OFF</span><b id="rVillain">0 / 0 · +0</b></div>
+        <div class="row"><span>CAMERAS</span><b id="rCam">0</b></div>
+        <div class="row"><span>TOTAL SCORE</span><b id="rScore">0</b></div>
+        <div class="row"><span>BEST</span><b id="rBest">—</b></div>
         <div class="actions">
-          <button class="btn" id="btnResultStage">스테이지 선택</button>
-          <button class="btn" id="btnRetry">재도전</button>
-          <button class="btn primary" id="btnNext">다음 코스 →</button>
+          <button class="btn" id="btnResultStage">STAGE SELECT</button>
+          <button class="btn" id="btnRetry">RETRY</button>
+          <button class="btn primary" id="btnNext">NEXT COURSE →</button>
         </div>
       </div>
     </section>
@@ -466,14 +469,14 @@ canvas{display:block}
       <div class="panel">
         <div class="result-hero">
           <div class="grade gC">✕</div>
-          <div><div class="tag" style="color:#ff7d9b">TIME UP</div><h2>시간 초과</h2></div>
+          <div><div class="tag" style="color:#ff7d9b">TIME UP</div><h2>TIME UP</h2></div>
         </div>
-        <p class="tagline" style="text-align:left;margin:6px 0 2px">체크포인트를 통과하면 시간이 늘어납니다. 코너에서 드리프트로 속도를 잃지 말고, 직선에서 니트로를 쓰세요.</p>
-        <div class="row"><span>진행도</span><b id="oProg">0%</b></div>
-        <div class="row"><span>남은 거리</span><b id="oDist">0 m</b></div>
+        <p class="tagline" style="text-align:left;margin:6px 0 2px">Checkpoints add time. Do not scrub speed drifting the corners — save the nitro for the straights.</p>
+        <div class="row"><span>PROGRESS</span><b id="oProg">0%</b></div>
+        <div class="row"><span>DISTANCE LEFT</span><b id="oDist">0 m</b></div>
         <div class="actions">
-          <button class="btn" id="btnOverStage">스테이지 선택</button>
-          <button class="btn primary" id="btnOverRetry">다시 도전</button>
+          <button class="btn" id="btnOverStage">STAGE SELECT</button>
+          <button class="btn primary" id="btnOverRetry">TRY AGAIN</button>
         </div>
       </div>
     </section>
@@ -1280,7 +1283,7 @@ const Art = {
       g.fillText(String(limit), w * 0.5, h * 0.118);
       g.fillStyle = '#0f1622'; g.fillRect(w * 0.08, h * 0.22, w * 0.84, h * 0.13);
       g.fillStyle = '#ff5d6b'; g.font = '800 26px "Noto Sans CJK KR",sans-serif';
-      g.fillText('과속단속', w * 0.5, h * 0.288);
+      g.fillText('SPEED CAM', w * 0.5, h * 0.288);
     });
     return { img, ww: 800, wh: 1200 };
   },
@@ -2246,9 +2249,9 @@ const KMH       = 0.0273;                               // world units/sec -> km
 const STAGES = [
   /* ------------------------------------------------------------ 01 SEOUL */
   {
-    id: 'seoul', no: '01', name: '서울 야간', en: 'SEOUL NIGHT',
-    sub: '남산 · 한강대교', kind: 'seoul',
-    blurb: '네온이 번지는 심야 도심. 한강대교를 건너 남산 아래를 달린다.',
+    id: 'seoul', no: '01', name: 'Seoul Night', en: 'SEOUL NIGHT',
+    sub: 'Namsan · Hangang Bridge', kind: 'seoul',
+    blurb: 'Neon-soaked midnight downtown. Cross the Hangang Bridge and run under Namsan.',
     seed: 11029, skyKey: 'seoul', villains: 1,
     time: 55, cpBonus: 12, limit: 220, rain: false, grip: 1.0,
     pal: {
@@ -2575,9 +2578,9 @@ function decorate(stage) {
   });
 
   // ---- start / finish ----
-  if (!ArtPools.gantries.__finish) ArtPools.gantries.__finish = Art.gantry('FINISH', '#7dff9b', '결승선');
+  if (!ArtPools.gantries.__finish) ArtPools.gantries.__finish = Art.gantry('FINISH', '#7dff9b', 'FINISH LINE');
   addSpr(segs[N - 26], ArtPools.gantries.__finish, 0, { gate: true });
-  if (!ArtPools.gantries.__start) ArtPools.gantries.__start = Art.gantry('START', '#38e8ff', '출발');
+  if (!ArtPools.gantries.__start) ArtPools.gantries.__start = Art.gantry('START', '#38e8ff', 'START');
   addSpr(segs[42], ArtPools.gantries.__start, 0, { gate: true });
 }
 
@@ -3136,20 +3139,20 @@ function drawCarAt(c, stage) {
 /* Three original Korean fastback EVs. No brand marks, no real model names. */
 const CAR_SPECS = [
   {
-    id: 'hangang', name: '한강 GT', en: 'HANGANG GT', tag: '국산 패스트백 EV',
-    desc: '낮은 무게 중심의 국산 전기 패스트백. 코너에서 밀리지 않고 직선도 빠릅니다.',
+    id: 'hangang', name: 'Hangang GT', en: 'HANGANG GT', tag: 'Korean fastback EV',
+    desc: 'A low-slung Korean electric fastback. Holds its line through corners and still pulls on the straight.',
     maxSpeed: 0.88, accel: 0.80, grip: 0.96, tank: 0.92, nitroPower: 1.0,
     spec: { body: '#c92636', bodyHi: '#ff8d97', bodyLo: '#4d0b14', light: '#7ff4ff', spoiler: '#0d1219', plate: 'K-EV 01' }
   },
   {
-    id: 'midnight', name: '심야 GT', en: 'MIDNIGHT GT', tag: '심야 튜닝 패스트백',
-    desc: '심야 도심에서만 나오는 튜닝 패스트백. 가속과 니트로 탱크가 크고, 코너에서 잘 미끄러집니다.',
+    id: 'midnight', name: 'Midnight GT', en: 'MIDNIGHT GT', tag: 'Midnight tuned fastback',
+    desc: 'A tuned fastback that only comes out after dark. Big acceleration and a big nitro tank, but it slides in corners.',
     maxSpeed: 0.84, accel: 0.94, grip: 0.79, tank: 1.14, nitroPower: 0.95,
     spec: { body: '#1b2130', bodyHi: '#5b6a86', bodyLo: '#070a10', light: '#ffb54a', spoiler: '#090c11', plate: 'K-EV 07' }
   },
   {
-    id: 'volt', name: '볼트 EV', en: 'VOLT EV', tag: '전기 슈퍼 패스트백',
-    desc: '듀얼모터 전기 슈퍼 패스트백. 최고속과 가속이 압도적이지만 접지력이 낮아 미세한 조향이 필요합니다.',
+    id: 'volt', name: 'Volt EV', en: 'VOLT EV', tag: 'Electric super fastback',
+    desc: 'Dual-motor electric super fastback. Overwhelming top speed and acceleration, but low grip — it asks for fine steering.',
     maxSpeed: 0.98, accel: 1.0, grip: 0.75, tank: 0.80, nitroPower: 1.15,
     spec: { body: '#e9f2fb', bodyHi: '#ffffff', bodyLo: '#8fa9bd', light: '#38e8ff', spoiler: '#0e1a26', plate: 'EV 1004', wing: true }
   }
@@ -3538,7 +3541,7 @@ function toggleSound() {
 }
 function updateSoundButtons() {
   const on = !AudioSys.muted;
-  const t = on ? '🔊 소리' : '🔇 소리';
+  const t = on ? '🔊 SOUND' : '🔇 SOUND';
   const t2 = on ? '🔊' : '🔇';
   if ($('#btnSoundTitle')) $('#btnSoundTitle').textContent = t;
   if ($('#btnSound')) $('#btnSound').textContent = t2;
@@ -3605,7 +3608,7 @@ function renderGarage() {
     card.appendChild(p);
     const stats = document.createElement('div');
     stats.className = 'stats';
-    [['최고속', (c.maxSpeed - 0.78) / 0.22], ['가속', (c.accel - 0.72) / 0.30], ['접지', (c.grip - 0.70) / 0.30], ['니트로', (c.tank - 0.70) / 0.48]].forEach(([k, v]) => {
+    [['TOP SPEED', (c.maxSpeed - 0.78) / 0.22], ['ACCEL', (c.accel - 0.72) / 0.30], ['GRIP', (c.grip - 0.70) / 0.30], ['NITRO', (c.tank - 0.70) / 0.48]].forEach(([k, v]) => {
       const s1 = document.createElement('span'); s1.textContent = k;
       const bar = document.createElement('div'); bar.className = 'sbar';
       const fill = document.createElement('i'); fill.style.width = Math.round(clamp(v, 0.1, 1) * 100) + '%';
@@ -3628,7 +3631,7 @@ function renderGarage() {
 function updateStageCarLine() {
   const c = CAR_SPECS[Game.carIndex];
   const el = $('#stageCarLine');
-  if (el) el.textContent = '차량 · ' + c.name + ' (' + c.en + ')';
+  if (el) el.textContent = 'CAR · ' + c.name + ' (' + c.en + ')';
 }
 
 function gotoStageSelect() {
@@ -3657,19 +3660,19 @@ function renderStages() {
     const p = document.createElement('p'); p.textContent = st.blurb;
     body.appendChild(h); body.appendChild(p);
     const vl = document.createElement('div'); vl.className = 'vbadge';
-    vl.textContent = '빌런 ' + st.villains + '대';
+    vl.textContent = 'VILLAINS ' + st.villains;
     body.appendChild(vl);
     const best = Save.d.best[st.id];
     const rec = document.createElement('div'); rec.className = 'rec';
     if (best) {
       rec.innerHTML = '<span class="stars">' + '★'.repeat(starsFor(best.score)) + '☆'.repeat(3 - starsFor(best.score)) + '</span> ' +
-        best.score + '점 · ' + (best.rank || '-') + '위';
-    } else rec.textContent = locked ? '앞 코스를 완주하면 열립니다' : '기록 없음 · 첫 도전';
+        best.score + ' pts · P' + (best.rank || '-');
+    } else rec.textContent = locked ? 'Finish the previous course to unlock' : 'NO RECORD · FIRST RUN';
     body.appendChild(rec);
     card.appendChild(body);
     card.addEventListener('click', () => {
       AudioSys.init();
-      if (locked) { toast('앞 스테이지를 먼저 완주하세요', 'bad'); return; }
+      if (locked) { toast('Finish the previous stage first', 'bad'); return; }
       startRace(i, false);
     });
     box.appendChild(card);
@@ -3785,7 +3788,7 @@ function updateRace(dt, t) {
     if (Game.countdown <= 0) {
       Game.state = 'race';
       $('#count').classList.add('hidden');
-      bigMsg('출발!', 'GO', 700);
+      bigMsg('GO!', 'GO', 700);
       AudioSys.go();
       Game.elapsed = 0;
     } else if (txt !== Game.countShown) {
@@ -3825,7 +3828,7 @@ function updateRace(dt, t) {
   } else {
     if (P.drifting && P.driftTime > 0.55) {
       P.speed = Math.min(P.maxSpeed * 1.18, P.speed * 1.055);
-      toast('드리프트 보너스 +' + Math.round(P.driftTime * 220), 'good');
+      toast('DRIFT BONUS +' + Math.round(P.driftTime * 220), 'good');
       AudioSys.overtake();
     }
     P.drifting = false; P.driftTime = 0;
@@ -3896,8 +3899,8 @@ function updateRace(dt, t) {
       if (!Game.free) Game.time += st.cpBonus;
       Game.driftScore += 150;
       AudioSys.chime();
-      toast('체크포인트 ' + (i + 1) + ' / 3 · +' + st.cpBonus + '초', 'good');
-      bigMsg('체크포인트', '+' + st.cpBonus + ' SEC', 900);
+      toast('CHECKPOINT ' + (i + 1) + ' / 3 · +' + st.cpBonus + 's', 'good');
+      bigMsg('CHECKPOINT', '+' + st.cpBonus + ' SEC', 900);
       $$('#hud .bar .tick')[i].classList.add('done');
     }
   }
@@ -3913,9 +3916,9 @@ function updateRace(dt, t) {
         flash('', 500);
         AudioSys.camera();
         Game.shake = 6;
-        toast('과속 단속! -3초', 'bad');
+        toast('SPEED CAMERA! -3s', 'bad');
       } else if (kmh > cam.limit) {
-        toast('단속 회피 (갓길)', 'good');
+        toast('CAMERA DODGED (SHOULDER)', 'good');
       }
     }
   });
@@ -3988,7 +3991,7 @@ function updateRacers(dt) {
       if (c.rival) {
         Game.passRival++;
         Game.driftScore += 120;
-        toast('추월! ' + (Game.rank ? 'P' + Game.rank : ''), 'good');
+        toast('OVERTAKE! ' + (Game.rank ? 'P' + Game.rank : ''), 'good');
         AudioSys.overtake();
       } else {
         Game.passCiv++;
@@ -4003,10 +4006,10 @@ function updateRacers(dt) {
 }
 
 /* ---------------------------------------------------------------- villains */
-const VILLAIN_NAMES = ['검은 세단', '붉은 해치백', '무광 왜건', '야간 쿠페', '도색 반점 SUV'];
+const VILLAIN_NAMES = ['Black Sedan', 'Red Hatchback', 'Matte Wagon', 'Night Coupe', 'Spotted SUV'];
 
 function villainLabel(c) {
-  return c.which ? VILLAIN_NAMES[c.which % VILLAIN_NAMES.length] : '빌런';
+  return c.which ? VILLAIN_NAMES[c.which % VILLAIN_NAMES.length] : 'Villain';
 }
 
 function updateVillains(dt, t) {
@@ -4053,7 +4056,7 @@ function updateVillains(dt, t) {
           c.attacks++;
           c.engaged = true;
           AudioSys.alarm();
-          toast('빌런이 앞으로 끼어듭니다!', 'bad');
+          toast('A villain cuts in ahead!', 'bad');
           Game.shake = Math.max(Game.shake, 5);
         }
         break;
@@ -4105,7 +4108,7 @@ function updateVillains(dt, t) {
         c.z = P.z - 2300 - Math.sin(t) * 80;
         if (c.st <= 0 && P.z < Game.finishZ - 12000 && c.attacks < 2 && c.cool <= 0) {
           c.state = 'revenge'; c.st = 1.6; c.cool = 4;
-          toast('빌런이 다시 따라붙습니다', 'bad');
+          toast('The villain is back on your tail', 'bad');
         }
         break;
       }
@@ -4151,7 +4154,7 @@ function engage(c, mode) {
   c.state = mode;
   c.st = mode === 'revenge' ? 1.5 : (mode === 'brake' ? 1.0 : 2.0);
   AudioSys.alarm();
-  toast(mode === 'revenge' ? '빌런이 따라붙습니다!' : (mode === 'brake' ? '빌런 접근 · 급브레이크 주의' : '빌런 진로 방해!'), 'bad');
+  toast(mode === 'revenge' ? 'A villain latches on!' : (mode === 'brake' ? 'Villain closing · watch the brake check' : 'Villain blocks your line!'), 'bad');
 }
 
 function escapeVillain(c) {
@@ -4165,8 +4168,8 @@ function escapeVillain(c) {
     c.bonus = true;
     Game.villainBonus += 500;
     Game.villainEscapes++;
-    toast('빌런 따돌림 +500', 'good');
-    bigMsg('따돌림', '+500', 900);
+    toast('VILLAIN SHAKEN +500', 'good');
+    bigMsg('SHAKEN OFF', '+500', 900);
     AudioSys.escape();
   }
   hideVillainWarn();
@@ -4178,11 +4181,11 @@ function showVillainWarn(c) {
   const P = Game.player;
   const d = c.z - P.z;
   const m = Math.max(0, Math.round(Math.abs(d) / 200 * 10 / 10) * 10);
-  const side = c.off < -0.25 ? '왼쪽' : c.off > 0.25 ? '오른쪽' : '정면';
+  const side = c.off < -0.25 ? 'left' : c.off > 0.25 ? 'right' : 'ahead';
   el.classList.add('on');
   el.classList.toggle('behind', d < 0);
-  const t1 = d >= 0 ? '빌런 ' + m + 'm 앞 · ' + side : '빌런이 뒤에서 따라붙는 중';
-  const t2 = c.state === 'brake' ? '급브레이크 주의' : c.state === 'cutin' ? '칼치기 주의' : '진로 방해 · 니트로로 따돌리기';
+  const t1 = d >= 0 ? 'Villain ' + m + 'm ahead · ' + side : 'Villain closing from behind';
+  const t2 = c.state === 'brake' ? 'Watch the brake check' : c.state === 'cutin' ? 'Watch the cut-in' : 'Blocking you · nitro to shake';
   if (el._t1 !== t1 || el._t2 !== t2) {
     el._t1 = t1; el._t2 = t2;
     el.querySelector('.l1').textContent = t1;
@@ -4237,16 +4240,16 @@ function checkCollisions() {
       Game.villainHeat = 1;
       if (c.state === 'brake') {
         if (!Game.free) Game.time = Math.max(0.1, Game.time - 1.5);
-        toast('브레이크 체크! -1.5초', 'bad');
-        bigMsg('보복 접촉', '-1.5 SEC', 900);
+        toast('BRAKE CHECK! -1.5s', 'bad');
+        bigMsg('REVENGE HIT', '-1.5 SEC', 900);
       } else {
-        toast('보복 접촉!', 'bad');
+        toast('REVENGE HIT!', 'bad');
       }
       c.state = 'block'; c.st = 2.0; c.speed = P.speed * 0.8;
       c.z = P.z + 620;
       AudioSys.villainHit();
     } else if (closing > 2500) {
-      toast('충돌!', 'bad');
+      toast('CRASH!', 'bad');
     }
     break;
   }
@@ -4438,20 +4441,20 @@ function finishRace() {
   gEl.className = 'grade g' + grade;
   gEl.textContent = grade;
   $('#rTag').textContent = Game.free ? 'FREE RUN' : 'FINISH';
-  $('#rTitle').textContent = Game.free ? '주행 완료' : (Game.rank === 1 ? '1위 완주!' : '완주!');
-  $('#rRank').textContent = (Game.free ? '-' : Game.rank) + '위 / 8';
+  $('#rTitle').textContent = Game.free ? 'RUN COMPLETE' : (Game.rank === 1 ? 'FINISHED 1ST!' : 'FINISH!');
+  $('#rRank').textContent = 'P' + (Game.free ? '-' : Game.rank) + ' / 8';
   $('#rTime').textContent = fmtTime(elapsed);
   $('#rDrift').textContent = Math.round(Game.driftScore).toLocaleString();
-  $('#rOver').textContent = Game.passRival + '대 (일반 ' + Game.passCiv + '대)';
-  $('#rVillain').textContent = Game.villainEscapes + ' / ' + Game.villains.length + '대 · +' + Game.villainBonus.toLocaleString();
-  $('#rCam').textContent = Game.camHits + '회';
-  $('#rScore').textContent = score.toLocaleString() + (isBest ? ' · 최고 기록!' : '');
+  $('#rOver').textContent = Game.passRival + ' rivals (' + Game.passCiv + ' traffic)';
+  $('#rVillain').textContent = Game.villainEscapes + ' / ' + Game.villains.length + ' · +' + Game.villainBonus.toLocaleString();
+  $('#rCam').textContent = Game.camHits + (Game.camHits === 1 ? ' hit' : ' hits');
+  $('#rScore').textContent = score.toLocaleString() + (isBest ? ' · NEW BEST!' : '');
   const best = Save.d.best[st.id];
-  $('#rBest').textContent = best ? best.score.toLocaleString() + '점 (' + best.grade + ')' : '—';
+  $('#rBest').textContent = best ? best.score.toLocaleString() + ' pts (' + best.grade + ')' : '—';
   const nb = $('#btnNext');
   if (Game.stageIndex + 1 < STAGES.length) {
     nb.classList.remove('hidden');
-    nb.textContent = '다음 코스: ' + STAGES[Game.stageIndex + 1].name + ' →';
+    nb.textContent = 'NEXT: ' + STAGES[Game.stageIndex + 1].name + ' →';
   } else {
     nb.classList.add('hidden');
   }
@@ -4479,7 +4482,7 @@ function pauseGame() {
   Game.prevState = Game.state;
   Game.state = 'paused';
   $('#pStage').textContent = Game.stage.name;
-  $('#pTime').textContent = Game.free ? '자유 주행' : Game.time.toFixed(1) + '초';
+  $('#pTime').textContent = Game.free ? 'FREE RUN' : Game.time.toFixed(1) + 's';
   $('#btnAutoAccel').textContent = (Save.d.autoAccel === null ? IS_TOUCH : Save.d.autoAccel) ? 'ON' : 'OFF';
   $('#btnAutoNitro').textContent = Save.d.autoNitro ? 'ON' : 'OFF';
   updateSoundButtons();
@@ -4589,7 +4592,7 @@ boot();
 <!-- k-arcade demo bar -->
 <div id="ka-demo">
   <a class="ka-tag" href="https://sayomura1433-dot.github.io/k-arcade/" title="Free K-Game demo hub">FREE&nbsp;DEMO</a>
-  <a class="ka-buy" href="https://autobriefinglab.gumroad.com/l/seoul-drift-k-racing?wanted=true" target="_blank" rel="noopener">Full game · $9 <b>→</b></a>
+  <a class="ka-buy" href="https://autobriefinglab.gumroad.com/l/seoul-drift-k-racing?wanted=true&utm_source=k_arcade&utm_medium=web&utm_campaign=demo_bar_seoul_drift&utm_content=seoul_drift" target="_blank" rel="noopener">Full game · $9 <b>→</b></a>
 </div>
 <style>
 #ka-demo{position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;gap:6px;align-items:center;
@@ -4602,5 +4605,18 @@ box-shadow:0 4px 18px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop
 @media (max-width:520px){#ka-demo{left:8px;bottom:8px;font-size:11px}#ka-demo a{padding:7px 10px}}
 </style>
 
+<!-- analytics: buy-click events -->
+<script>
+window.addEventListener('load', function () {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  document.querySelectorAll('a[href*="gumroad.com"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var tag = 'unknown';
+      try { tag = new URL(a.href, location.href).searchParams.get('utm_campaign') || tag; } catch (e) {}
+      window.goatcounter.count({ path: 'buy-' + tag, title: 'Gumroad click', event: true });
+    });
+  });
+});
+</script>
 </body>
 </html>
